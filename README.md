@@ -1,70 +1,89 @@
-# Getting Started with Create React App
+# NextAI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+NextAI is a React and Express application for asking questions about uploaded PDF files. The frontend provides the upload and chat interface, and the backend loads the PDF, builds embeddings with LangChain, and returns short answers generated with OpenAI.
+
+## Features
+
+- Upload a PDF from the web UI
+- Ask questions against the uploaded document
+- View the conversation history in the app
+- Run the frontend and backend together with one command
+
+## Tech Stack
+
+- React
+- Ant Design
+- Express
+- LangChain
+- OpenAI API
+
+## Prerequisites
+
+- Node.js
+- npm
+- An OpenAI API key
+
+## Setup
+
+1. Install root dependencies:
+
+```bash
+npm install
+```
+
+2. Install backend dependencies:
+
+```bash
+cd server
+npm install
+cd ..
+```
+
+3. Configure the frontend API endpoint in `.env`:
+
+```env
+REACT_APP_DOMAIN=http://localhost:5001;
+```
+
+4. Configure the OpenAI API key in `server/.env`:
+
+```env
+REACT_APP_OPENAI_API_KEY=your_openai_api_key
+```
+
+## Development
+
+Start the frontend and backend together with:
+
+```bash
+npm run dev
+```
+
+This keeps `npm run dev` as the main local development command. The React app runs on `http://localhost:3000` and the Express server runs on `http://localhost:5001`.
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm run dev`: starts the React app and the Express server together
+- `npm start`: starts the React development server only
+- `npm run server`: starts the backend server only
+- `npm test`: runs the test suite
+- `npm run build`: creates a production build
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `src/`: React application code
+- `src/components/`: PDF upload, chat, speech, and answer rendering components
+- `server/`: Express API and LangChain logic
+- `server/uploads/`: uploaded PDF files
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Usage
 
-### `npm test`
+1. Run `npm run dev`
+2. Open `http://localhost:3000`
+3. Upload a PDF
+4. Ask a question in the chat input
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Notes
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The backend currently answers questions from the most recently uploaded PDF.
+- Uploaded files are stored in `server/uploads/`.
