@@ -8,7 +8,7 @@ import { PromptTemplate } from "langchain/prompts";
 import { PDFLoader } from "langchain/document_loaders/fs/pdf";
 
 // NOTE: change this default filePath to any of your default file name
-const chat = async (filePath = "./uploads/HouxuChen_CV.pdf", query) => {
+const chat = async (filePath = "./uploads/quiz 4.pdf", query) => {
   // step 1:
   const loader = new PDFLoader(filePath);
 
